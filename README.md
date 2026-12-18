@@ -17,3 +17,20 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 ![MCD de la base de données](image_mcd.png "MCD base de données")
 
+
+## 4. Modèle Logique de Données (MLD)
+
+Problèmes( <u>**identification : varchar(1)**</u>, titre : varchar(50), énoncé : varchar(150),temps_problème :int, limite_mémoire : int, thématique : varchar(50),#nom_concours : varchar(50))
+
+Soumissions(<u>**id_soumission : int**</u>, date_heure_soumission : datetime, code_source : varchar(300),verdict : varchar(50), #identification : varchar(1))
+
+fait(<u>**#nom_équipe : varchar(50)**</u>,id_soumission : int, membre : varchar(50),langage : varchar(15))
+
+langages(<u>**nom_langage(varchar(15)**</u>,version_compilateur : varchar(50))
+
+en (<u>**#identification : varchar(1)**</u>,nom_langage : varchar(15),temps : time, multiplicateur : decimal(15,2))
+
+Jeux_de_tests(<u>**id_jeu : int**</u>, entrée : varchar(50), sortie : varchar(50), visibilité_candidat : varchar(50), identification : varchar(1))
+
+
+
