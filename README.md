@@ -19,7 +19,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 
 ## 4. Modèle Logique de Données (MLD)
-**Utilisateurs**(**<u>pseudo_utilisateur : varchar(50)</u>**, **adresse_mail : varchar(50)**, rôle : varchar(50), mot_de_passe : varchar(50), date_inscription : date, etablissement : varchar(50))
+**Utilisateurs**(**<ins>pseudo_utilisateur : varchar(50)</ins>**, **adresse_mail : varchar(50)**, rôle : varchar(50), mot_de_passe : varchar(50), date_inscription : date, etablissement : varchar(50))
 
 **Équipe**(<u>**nom_équipe : varchar(50)**</u>, **chef_équipe : varchar(50)**, membres : varchar(100), #id_score_équipe : varchar(50))
 
