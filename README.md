@@ -21,31 +21,31 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 ## 4. Modèle Logique de Données (MLD)
 **Utilisateurs**(**<ins>pseudo_utilisateur : varchar(50)</ins>**, **adresse_mail : varchar(50)**, rôle : varchar(50), mot_de_passe : varchar(50), date_inscription : date, etablissement : varchar(50))
 
-**Équipe**(<u>**nom_équipe : varchar(50)**</u>, **chef_équipe : varchar(50)**, membres : varchar(100), #id_score_équipe : varchar(50))
+**Équipe**(<ins>**nom_équipe : varchar(50)**</ins>, **chef_équipe : varchar(50)**, membres : varchar(100), #id_score_équipe : varchar(50))
 
-**Rejoint**(<u>**#pseudo_utilisateur : varchar(50)**</u>, date : date, #nom_équipe : varchar(50))
+**Rejoint**(<ins>**#pseudo_utilisateur : varchar(50)**</ins>, date : date, #nom_équipe : varchar(50))
 
-**Crée**(<u>**#nom_concours : varchar(50)**</u>, date_création : date, #pseudo_utilisateur : varchar(50))
+**Crée**(<ins>**#nom_concours : varchar(50)**</ins>, date_création : date, #pseudo_utilisateur : varchar(50))
 
-**Concours**(<u>**nom_concours : varchar(50)**</u>, **organisateur : varchar(50)**, description_concours : varchar(50), date_heure_concours : datetime, #id_score_équipe : varchar(50))
+**Concours**(<ins>**nom_concours : varchar(50)**</ins>, **organisateur : varchar(50)**, description_concours : varchar(50), date_heure_concours : datetime, #id_score_équipe : varchar(50))
 
-**Exclusion**(<u>**#nom_concours : varchar(50)**</u>, motif : varchar(50), date_exclusion : date, #nom_équipe : varchar(50))
+**Exclusion**(<ins>**#nom_concours : varchar(50)**</ins>, motif : varchar(50), date_exclusion : date, #nom_équipe : varchar(50))
 
-**S’incrit**(<u>**#nom_équipe : varchar(50), #nom_concours : varchar(50)**</u>, date_d_inscription : date)
+**S’incrit**(<ins>**#nom_équipe : varchar(50), #nom_concours : varchar(50)**</ins>, date_d_inscription : date)
 
-**Score_Classement**(<u>**id_score_équipe : varchar(50)**</u>, problemes_resolus : int, penalite : int)
+**Score_Classement**(<ins>**id_score_équipe : varchar(50)**</ins>, problemes_resolus : int, penalite : int)
 
-**Problèmes**( **<u>identification : varchar(1)</u>**, titre : varchar(50), énoncé : varchar(150),temps_problème :int, limite_mémoire : int, thématique : varchar(50),#nom_concours : varchar(50))
+**Problèmes**( **<ins>identification : varchar(1)</ins>**, titre : varchar(50), énoncé : varchar(150),temps_problème :int, limite_mémoire : int, thématique : varchar(50), #nom_concours : varchar(50))
 
-**Soumissions**(**<u>id_soumission : int</u>**, date_heure_soumission : datetime, code_source : varchar(300),verdict : varchar(50), #identification : varchar(1))
+**Soumissions**(**<ins>id_soumission : int</ins>**, date_heure_soumission : datetime, code_source : varchar(300), verdict : varchar(50), #identification : varchar(1))
 
-**fait**(**<u>#nom_équipe : varchar(50)</u>**,id_soumission : int, membre : varchar(50),langage : varchar(15))
+**Fait**(**<ins>#nom_équipe : varchar(50)</ins>**, id_soumission : int, membre : varchar(50), langage : varchar(15))
 
-**langages**(**<u>nom_langage(varchar(15)</u>**,version_compilateur : varchar(50))
+**Langages**(**<ins>nom_langage(varchar(15)</ins>**, version_compilateur : varchar(50))
 
-**en**(**<u>#identification : varchar(1)</u>**,nom_langage : varchar(15),temps : time, multiplicateur : decimal(15,2))
+**en**(**<ins>#identification : varchar(1)</ins>**, nom_langage : varchar(15), temps : time, multiplicateur : decimal(15,2))
 
-**Jeux_de_tests**(**<u>id_jeu : int</u>**, entrée : varchar(50), sortie : varchar(50), visibilité_candidat : varchar(50), identification : varchar(1))
+**Jeux_de_tests**(**<ins>id_jeu : int</ins>**, entrée : varchar(50), sortie : varchar(50), visibilité_candidat : varchar(50), identification : varchar(1))
 
 
 
