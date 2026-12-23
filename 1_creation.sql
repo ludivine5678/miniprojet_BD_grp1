@@ -74,3 +74,58 @@ CREATE TABLE Score_Classement (
  penalite int,
  PRIMARY KEY(id_score_equipe)
 );
+
+CREATE TABLE Problemes(
+identification varchar(1), 
+titre varchar(50), 
+énoncé varchar(150),
+temps_problème int, 
+limite_mémoire int, 
+thématique  varchar(50), 
+nom_concours varchar(50),
+PRIMARY KEY (identification),
+FOREIGN KEY(nom_concours) REFERENCES Concours(nom_concours)
+);
+
+CREATE TABLE Soumissions(
+id_soumission int,
+date_heure_soumission  datetime, 
+code_source varchar(300), 
+verdict  varchar(50),
+identification varchar(1),
+PRIMARY KEY (id_soumissions),
+FOREIGN KEY(identification) REFERENCES Problemes(identification)
+);
+
+CREATE TABLE Fait(
+nom_equipe varchar(50),
+id_soumission int,
+membre varchar(50),
+langage varchar(15),
+PRIMARY KEY (nom_equipe, id_soumission),
+FOREIGN KEY (nom_equipe) REFERENCES Equipe(nom_equipe),
+FOREIGN KEY (id_soumission) REFERENCES Soumissions(id_soumissions)
+);
+
+CREATE TABLE Langages(
+nom_langage varchar(15),
+version_compilateur varchar(50),
+PRIMARY KEY (nom_langage)
+);
+
+CREATE TABLE en(
+ identification varchar(1),
+ nom_langage varchar(15),
+ temps time,
+ multiplicateur decimal(15,2),
+ PRIMARY KEY(identification),
+ FOREIGN KEY(identification) REFERENCES Problemes(identification)
+ );
+CREATE TABLE Jeux_de_tests(
+ id_jeu INT,
+ entree varchar(50),
+ sortie varchar(50),
+ visibilite_candidat varchar(50),
+ identification varchar(1),
+ PRIMARY KEY (id_jeu)
+);
