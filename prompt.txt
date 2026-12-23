@@ -1,0 +1,41 @@
+Donne les requêtes d’insertion permettant de remplir la base de données dont le modèle relationnel est le suivant : 
+Utilisateurs(pseudo_utilisateur : varchar(50), adresse_mail : varchar(50), rôle : varchar(50), mot_de_passe : varchar(50), date_inscription : date, etablissement : varchar(50))
+Équipe(nom_équipe : varchar(50), chef_équipe : varchar(50), membres : varchar(100), #id_score_équipe : varchar(50))
+Rejoint(#pseudo_utilisateur : varchar(50), date : date, #nom_équipe : varchar(50))
+Crée(#nom_concours : varchar(50), date_création : date, #pseudo_utilisateur : varchar(50))
+Concours(nom_concours : varchar(50), organisateur : varchar(50), description_concours : varchar(300), date_heure_concours : datetime, #id_score_équipe : varchar(50))
+Exclusion(#nom_concours : varchar(50), motif : varchar(50), date_exclusion : date, #nom_équipe : varchar(50))
+S’incrit(#nom_équipe : varchar(50), #nom_concours : varchar(50), date_d_inscription : date)
+Score_Classement(id_score_équipe : varchar(50), problemes_resolus : int, penalite : int)
+Problèmes(identification : varchar(1), titre : varchar(50), énoncé : varchar(300),temps_problème :int, limite_mémoire : int, thématique : varchar(50),#nom_concours : varchar(50))
+Soumissions(id_soumission : int, date_heure_soumission : datetime, code_source : varchar(6000),verdict : varchar(50) ,#identification : varchar(1))
+fait(#nom_équipe : varchar(50),#id_soumission : int, membre : varchar(50),langage : varchar(15))
+Langages(nom_langage(varchar(15),version_compilateur : varchar(50))
+en (#identification : varchar(1),nom_langage : varchar(15),temps : time, multiplicateur : decimal(15,2))
+Jeux_de_tests(id_jeu : int, entrée : varchar(500), sortie : varchar(500), visibilité_candidat : varchar(50), identification : varchar(1))
+
+Les clés primaires correspondent aux id, sauf si autre chose est précisé (quand c'est un attribut composé) les clés étrangères sont identifiées par les #, et ont le même nom que les clés primaires auxquelles elles font référence.
+
+Il doit y avoir : 100 lignes pour la table Utilisateur, 35 lignes pour la table Equipe, 20 lignes pour la table Concours, 10 lignes pour la table Langages, 70 lignes pour la table Problèmes, 64 lignes pour la table Rejoint, 30 lignes pour la table Crée, 6 lignes pour la table Exclusion, 45 lignes pour la table S’incrit, 45 lignes pour la table Score/Classement, 150 lignes pour la table Soumissions, 150 lignes pour la table Fait, 100 lignes pour la table jeux de tests, 10 lignes pour la table en .
+
+Spécificités :
+Utilisateur : chaque utilisateur a un seul rôle, soit candidat ou organisateur. S’il est organisateur il peut créer des concours, s’il est candidat il peut rejoindre une équipe. Il y a 30 organisateurs et 70 candidats dont 6 candidats sans équipes.
+Equipe : Chaque equipes porte un nom unique et est crée par un candidat qui devient chef d'equipes ; Une equipe doit contenir au maximum 3 candidat et au minimum 1 candidat. Un candidat appartient à une seule équipe a la fois ou a aucune et la date ou il rejoint l'equipe doit être noté. Une équipe peut être exclue d’un concours par un organisateur.
+Concours : seul un organisateur peut créer un concours et qu’un seul organisateur par concours. Une équipe peut s’inscrire à plusieurs concours, et un concours accueille plusieurs équipes. Une équipe doit être inscrite à un concours pour y participer. Propose plusieurs problèmes
+Langages : Chaque langage est identifié par un nom unique et dispose d’une version de compilateur ou d’interpréteur. Chaque problème peut avoir une limite de temps spécifique à un langage donné (par exemple, un coeﬀicient multiplicateur(présent dans la table en) pour les langages plus lents  ). Si aucune limite spécifique n’est définie,la limite du problème s’applique.
+Problèmes : Un problème appartient à un seul concours et est rédigé par un seul organisateur. L’identification est une lettre en majuscule (A, B, C,...)
+Rejoint : Seul un candidat peut rejoindre une equipe.
+Crée : Seul un organisateur peut créer, un organisateur peut en crée plusieurs.
+Jeux de tests : Chaque problème est associé à plusieurs jeux de tests et au moins un, utilisés par le juge pour vérifier les programmes. Certains jeux de tests sont visibles par les candidats (exemples de l’énoncé), les autres sont cachés. Un jeu de test appartient à un seul problème.
+Soumissions : Pendant un concours, les équipes soumettent des programmes pour résoudre les problèmes. Une équipe peut soumettre plusieurs fois pour un même problème. Chaque soumission est effectuée par un seul membre de l’équipe, dans un langage donné. On conserve la date et l’heure, le code source et le verdict global (Accepté, Mauvaise réponse, Temps dépassé, Mémoire dépassée, Erreur d’exécution, Erreur de compilation). Règles à respecter : • une soumission n’est acceptée que pendant la durée du concours ; • le langage de la soumission doit faire partie des langages acceptés par la plateforme.
+Exclusion : Une équipe peut être exclue d’un concours par un organisateur.
+S’inscrit : Une équipe s’inscrit, elle peut être inscrit à plusieurs concours 
+Score/classements : Le score d’une équipe pour un concours se calcule ainsi : • le nombre de problèmes résolus (au moins une soumission acceptée) ; • la pénalité totale : pour chaque problème résolu, le temps écoulé entre le début du concours et la première soumission acceptée, plus 20 minutes par soumission refusée avant celle-ci. Le classement d’un concours se fait par nombre de problèmes résolus décroissant, puis par pénalité croissante.
+Fait : Chaque soumission est fait par un seul membre de l’equipe et dans une certaine langue de programmation
+En : applique un multiplicateur sur le temps pour la langue choisie pour chaque problème
+ Les clés étrangères doivent faire référence aux clés primaires existantes : donne les lignes en commençant par remplir les tables dans lesquelles il n'y a pas de clés étrangères, puis les tables dans lesquelles les clés étrangères font références à des clés primaires des tables déjà remplies. 
+
+ Assure-toi que les pseudos des utilisateurs font références à des origines variées et sont mixtes. 
+ Ne fait pas un truc aléatoire, impose des valeurs.
+
+ Fournis l'ensemble sous la forme d’un script SQL prêt à être exécuté.
