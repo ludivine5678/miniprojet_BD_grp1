@@ -48,4 +48,6 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 **Jeux_de_tests**(**<ins>id_jeu : int</ins>**, entrée : varchar(500), sortie : varchar(500), visibilité_candidat : varchar(50), identification : varchar(1))
 
 
+## 5. Insertion des Données 
 
+Le prompt utilisées pour l'insertion des données est présent dans le fichier texte prompt.txt et la réponse dans le fichier 2_insertion.sql
