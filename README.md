@@ -39,7 +39,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **Soumissions**(**<ins>id_soumission : int</ins>**, date_heure_soumission : datetime, code_source : varchar(300), verdict : varchar(50), #identification : varchar(1))
 
-**Fait**(**<ins>#nom_équipe : varchar(50)</ins>**, id_soumission : int, membre : varchar(50), langage : varchar(15))
+**Fait**(**<ins>#nom_équipe : varchar(50)</ins>**, **<ins>id_soumission</ins>** : int, membre : varchar(50), langage : varchar(15))
 
 **Langages**(**<ins>nom_langage(varchar(15)</ins>**, version_compilateur : varchar(50))
 
