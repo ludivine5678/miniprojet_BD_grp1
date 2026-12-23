@@ -27,7 +27,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **Crée**(<ins>**#nom_concours : varchar(50)**</ins>, date_création : date, #pseudo_utilisateur : varchar(50))
 
-**Concours**(<ins>**nom_concours : varchar(50)**</ins>, **organisateur : varchar(50)**, description_concours : varchar(50), date_heure_concours : datetime, #id_score_équipe : varchar(50))
+**Concours**(<ins>**nom_concours : varchar(50)**</ins>, **organisateur : varchar(50)**, description_concours : varchar(300), date_heure_concours : datetime, #id_score_équipe : varchar(50))
 
 **Exclusion**(<ins>**#nom_concours : varchar(50)**</ins>, motif : varchar(50), date_exclusion : date, #nom_équipe : varchar(50))
 
@@ -35,9 +35,9 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **Score_Classement**(<ins>**id_score_équipe : varchar(50)**</ins>, problemes_resolus : int, penalite : int)
 
-**Problèmes**( **<ins>identification : varchar(1)</ins>**, titre : varchar(50), énoncé : varchar(150),temps_problème :int, limite_mémoire : int, thématique : varchar(50), #nom_concours : varchar(50))
+**Problèmes**( **<ins>identification : varchar(1)</ins>**, titre : varchar(50), énoncé : varchar(300), temps_problème :int, limite_mémoire : int, thématique : varchar(50), #nom_concours : varchar(50))
 
-**Soumissions**(**<ins>id_soumission : int</ins>**, date_heure_soumission : datetime, code_source : varchar(300), verdict : varchar(50), #identification : varchar(1))
+**Soumissions**(**<ins>id_soumission : int</ins>**, date_heure_soumission : datetime, code_source : varchar(6000), verdict : varchar(50), #identification : varchar(1))
 
 **Fait**(**<ins>#nom_équipe : varchar(50)</ins>**, **<ins>#id_soumission</ins>** : int, membre : varchar(50), langage : varchar(15))
 
@@ -45,7 +45,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **en**(**<ins>#identification : varchar(1)</ins>**, nom_langage : varchar(15), temps : time, multiplicateur : decimal(15,2))
 
-**Jeux_de_tests**(**<ins>id_jeu : int</ins>**, entrée : varchar(50), sortie : varchar(50), visibilité_candidat : varchar(50), identification : varchar(1))
+**Jeux_de_tests**(**<ins>id_jeu : int</ins>**, entrée : varchar(500), sortie : varchar(500), visibilité_candidat : varchar(50), identification : varchar(1))
 
 
 
