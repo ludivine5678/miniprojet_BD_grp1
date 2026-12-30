@@ -1,7 +1,7 @@
 Github pour le cours XTI107 de base de données pour le groupe 1 sujet 2
 # Projet – Programmation compétitive miniprojet_BD_grp1
 
-##Partie 1
+## Partie 1
 
 ## 1. Modélisation de la base de données
 Nous avons commencer à identifier les différentes entités et leurs attributs ainsi que les cardinalités dans un fichier dédié. Cela nous a permis d'identifier plus facilement les relations entre les entités et nous a aidé pour structurer la base de données.
@@ -17,6 +17,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 ![MCD de la base de données](image_mcd.png "MCD base de données")
 
+## Partie 2
 
 ## 4. Modèle Logique de Données (MLD)
 **Utilisateurs**(**<ins>pseudo_utilisateur : varchar(50)</ins>**, **adresse_mail : varchar(50)**, rôle : varchar(50), mot_de_passe : varchar(50), date_inscription : date, etablissement : varchar(50))
@@ -41,7 +42,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **Fait**(**<ins>#nom_équipe : varchar(50)</ins>**, **<ins>#id_soumission</ins>** : int, membre : varchar(50), langage : varchar(15))
 
-**Langages**(**<ins>nom_langage(varchar(15)</ins>**, version_compilateur : varchar(50))
+**Langages**(**<ins>nom_langage : varchar(15)</ins>**, version_compilateur : varchar(50))
 
 **en**(**<ins>#identification : varchar(1)</ins>**, nom_langage : varchar(15), temps : time, multiplicateur : decimal(15,2))
 
