@@ -51,3 +51,18 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 ## 5. Insertion des Données 
 
 Le prompt utilisées pour l'insertion des données est présent dans le fichier texte prompt.txt et la réponse dans le fichier 2_insertion.sql
+
+
+## 6. Scénario d'utilisation 
+
+C’est la BD d’un site web qui permet d’organiser des concours de programmation. Elle est utilisée pour pourvoir identifier l’équipe gagnante, et en particulier les participants gagnants. Les participants recevront des badges qui leur permettront de se valoriser visibles à coté de leur pseudo (par exemple, un badge pour leur classement lors d’un concours, son nombre total de soumissions, langages les plus utilisés...).
+
+Les requêtes d’interrogation vont correspondre à cette utilisation :
+–	D’abord, les utilisateurs organisateurs crée un nouveau concours en y incluant des problèmes algorithmique associés à des jeux de tests et les langages autorisés. D’autre part, les candidats forment un équipe composée de membres. L’équipe peut alors s’inscrire à un concours.
+–	Ensuite, lors d’un concours les équipes résolvent les problèmes que le concours propose. Pour résoudre un problème, un membre d’une équipe peut faire une soumissions dans un certain langage chaque langage est associé à un multiplicateur. Chaque soumission renvoie un verdict, s’il est ‘accepté’, il met à jour le score et le classement de l’équipe. De plus, une équipe peut recevoir des pénalité, les nombres de pénalités reçus sont pris en compte dans le score de l’équipe. L’organisateur peut éventuellement expulser des équipes lors de non respect des règles de fair-play.
+–	Enfin, à la fin du temps imparti, le concours prend fin et les équipes ne peuvent plus faire de soumissions. Le score final de l’équipe et les statistique de chaque participant permet d’identifier les meilleurs candidats, par la suite des badges sont distribués aux candidats les plus performant et leur permettent de se valoriser.
+
+Dans ce scénario, nous devrons ajouter l’attribut Badges à la table Utilisateurs grâce à la requête : ALTER TABLE Utilisateurs ADD badges varchar(200);
+
+Les requêtes d'insertion en SQL sont présents dans le fichier 3_interrogation.sql.
+
