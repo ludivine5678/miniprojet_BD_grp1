@@ -31,7 +31,7 @@ Association "fait" : Nous avons créé une association "fait" entre les entités
 
 **Exclusion**(<ins>**#nom_concours : varchar(50)**</ins>, motif : varchar(50), date_exclusion : date, #nom_équipe : varchar(50))
 
-**S’incrit**(<ins>**#nom_équipe : varchar(50), #nom_concours : varchar(50)**</ins>, date_d_inscription : date)
+**S’inscrit**(<ins>**#nom_équipe : varchar(50), #nom_concours : varchar(50)**</ins>, date_d_inscription : date)
 
 **Score_Classement**(<ins>**id_score_équipe : varchar(50)**</ins>, problemes_resolus : int, penalite : int)
 
